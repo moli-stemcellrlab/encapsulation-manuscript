@@ -92,6 +92,8 @@ apptainer build --fakeroot r-4.4.0.sif containers/r-4.4.0.def   # POST_SIF, ACRO
 apptainer build --fakeroot r-4.6.1.sif containers/r-4.6.1.def   # IMG_SIF
 ```
 
+Prebuilt images are on Zenodo: [10.5281/zenodo.25275764](https://doi.org/10.5281/zenodo.25275764).
+
 **`renv` libraries:** after setting any `*_SIF` paths in `encapsulation_paths.sh`, restore each section's R library (set `GITHUB_PAT` if GitHub rate-limits downloads):
 
 ```bash
