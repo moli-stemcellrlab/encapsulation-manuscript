@@ -24,6 +24,8 @@ All figures export to `output/<section>/figs/` (named by figure and panel, e.g. 
 - R 4.4.0 (`02_postimplantation`, `03_across_implantation`) and R 4.6.1 (`04_imaging`), either locally or via Apptainer/Singularity (`containers/`).
 - SLURM is optional (`--mode slurm`); everything also runs in a plain shell.
 
+Tested on Rocky Linux 9.4 (x86-64) with bash 5.1, conda 26.5 (Miniforge), Singularity 3.9.7 and SLURM 25.05.
+
 A full run takes ~50 min total (peak ~22 GB RAM); one-time environment setup takes ~1–1.5 h.
 
 ## Input data
