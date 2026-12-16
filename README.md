@@ -1,6 +1,6 @@
-# Encapsulation_Manuscript
+# Encapsulation Manuscript
 
-Reproducible analysis repository for regenerating the scRNA-seq and imaging tables, processed objects, and publication figures.
+Reproducible analysis repository for regenerating the scRNA-seq and imaging tables, processed objects, and publication figures for blastoid encapsulation manuscript.
 
 Archived on Zenodo: [10.5281/zenodo.25275064](https://doi.org/10.5281/zenodo.25275064) (v1.0.0).
 
