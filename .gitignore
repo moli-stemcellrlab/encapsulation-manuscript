@@ -1,0 +1,41 @@
+# Outputs and logs
+output/
+/all_figs/
+logs/
+!/logs/
+/logs/*
+!/logs/.gitkeep
+
+# Local copies of input data (distributed via GEO and Source Data)
+data/
+
+# Site-local input path overrides
+encapsulation_paths.sh
+.encapsulation_paths.sh
+
+# Python / R environments & caches
+.venv/
+__pycache__/
+*.pyc
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/local/
+renv/staging/
+*.tmp
+.DS_Store
+
+# Local working notes (never committed)
+.claude/
+CLAUDE.md
+
+# Package caches written during runs
+.cache/
+
+# Built container images
+*.sif
+
+# Downloaded public references (populated by fetch_references.sh)
+references/

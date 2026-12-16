@@ -1,0 +1,21 @@
+# rocker/r-ver:4.4.0, pinned by digest.
+Bootstrap: docker
+From: rocker/r-ver@sha256:73adabf378930f8744f56bac1fe5e99870532eb4ced1a15075991bac909d21f3
+
+%help
+  R 4.4.0 (Ubuntu 22.04) for 02_postimplantation scripts 01-03 and 03_across_implantation script 01.
+  Packages are not baked in: restore each section's renv.lock with `bash run_section.slurm setup`.
+
+%post
+  # Unprivileged (--fakeroot) builds cannot switch to apt's sandbox user.
+  echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox-root
+  apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    curl pkg-config cmake \
+    libcurl4-openssl-dev libssl-dev libxml2-dev zlib1g-dev libbz2-dev liblzma-dev libicu-dev \
+    libglpk-dev libgmp-dev libhdf5-dev \
+    libcairo2-dev libx11-dev libfontconfig1-dev libfreetype6-dev libfribidi-dev libharfbuzz-dev \
+    libpng-dev libjpeg-dev libtiff-dev \
+    libgdal-dev gdal-bin libgeos-dev libproj-dev libsqlite3-dev libudunits2-dev \
+    fontconfig fonts-crosextra-carlito
+  rm -rf /var/lib/apt/lists/*
