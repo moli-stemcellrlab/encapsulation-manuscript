@@ -2,6 +2,8 @@
 
 Reproducible analysis repository for regenerating the scRNA-seq and imaging tables, processed objects, and publication figures.
 
+Archived on Zenodo: [10.5281/zenodo.25275064](https://doi.org/10.5281/zenodo.25275064) (v1.0.0).
+
 ## Pipeline and figures
 
 | Section | Manuscript panels | Description | Figure script |

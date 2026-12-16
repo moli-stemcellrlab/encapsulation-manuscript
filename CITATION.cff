@@ -20,6 +20,7 @@ authors:
     given-names: Mo
     orcid: "https://orcid.org/0000-0003-0827-8907"
 version: 1.0.0
+doi: 10.5281/zenodo.25275064
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/moli-stemcellrlab/encapsulation-manuscript"
