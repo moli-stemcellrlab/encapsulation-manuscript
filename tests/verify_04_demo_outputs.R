@@ -20,9 +20,9 @@ req_files <- c(
   file.path(fig_dir, "ed7a_strain_medians_expansion.png"),
   file.path(fig_dir, "ed7a_strain_medians_expansion.pdf"),
   file.path(fig_dir, "pptx", "ed7a_strain_medians_expansion.pptx"),
-  file.path(fig_dir, "fig6h_factin_angular_curves.png"),
-  file.path(fig_dir, "fig6h_factin_angular_curves.pdf"),
-  file.path(fig_dir, "pptx", "fig6h_factin_angular_curves.pptx")
+  file.path(fig_dir, "fig6g_factin_angular_curves.png"),
+  file.path(fig_dir, "fig6g_factin_angular_curves.pdf"),
+  file.path(fig_dir, "pptx", "fig6g_factin_angular_curves.pptx")
 )
 for (f in req_files) stopifnot(file.exists(f), file.info(f)$size > 0)
 

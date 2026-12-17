@@ -14,7 +14,7 @@ Archived on Zenodo: [10.5281/zenodo.25275063](https://doi.org/10.5281/zenodo.252
 | `03_across_implantation` | Fig. 3m–n, Extended Data Fig. 6f–g | Across-implantation integrated Monocle3 trajectories (Hatched and all-4-samples) | `03_across_implantation/02_figures.R` |
 | `04_imaging` | Fig. 6d, Supplementary Table | Polar-angle density PERMANOVA across four markers (Hatched vs. unencapsulated) | `04_imaging/01_permanova.R` |
 | `04_imaging` | Fig. 4c, Extended Data Fig. 7a | Blastoid vs. human embryo strain trajectory permutation tests (hatching- and expansion-aligned) | `04_imaging/02_strain_permutation.R` |
-| `04_imaging` | Fig. 6h | F-actin polar-angle density curves, two imaging batches pooled (Hatched, unencapsulated, Big capsule), no statistical test | `04_imaging/03_factin_angular_curves.R` |
+| `04_imaging` | Fig. 6g | F-actin polar-angle density curves, two imaging batches pooled (Hatched, unencapsulated, Big capsule), no statistical test | `04_imaging/03_factin_angular_curves.R` |
 
 All figures export to `output/<section>/figs/` (named by figure and panel, e.g. `fig3d_*`, `ed5c_*`) as `.png`, `.pdf`, and editable `.pptx` via `style/palette_and_theme.R`.
 
@@ -34,9 +34,9 @@ A full run takes ~50 min total (peak ~22 GB RAM); one-time environment setup tak
 |---|---|---|
 | Preimplantation scRNA-seq (DNBelab C4) | GEO [GSE359228](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359228) | `PRE_INPUT_DIR` |
 | Postimplantation scRNA-seq (Cell Ranger) | GEO [GSE359228](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359228) | `POST_INPUT_DIR` |
-| Organoid polar-angle density curves (`curve_raw_relative_density.csv`) | Source Data, Fig. 6d, 6h | `IMG_CURVE_CSV` |
+| Organoid polar-angle density curves (`curve_raw_relative_density.csv`) | Source Data, Fig. 6d, 6g | `IMG_CURVE_CSV` |
 | Blastoid and human embryo strain workbook (`hatching20261109.xlsx`) | Source Data, Fig. 4c and Extended Data Fig. 7a | `IMG_STRAIN_XLSX` |
-| F-actin polar-angle curves, Hatched, unencapsulated and Big capsule (`Factin_angular_raw.xlsx`) | Source Data, Fig. 6h | `IMG_FACTIN_XLSX` |
+| F-actin polar-angle curves, Hatched, unencapsulated and Big capsule (`Factin_angular_raw.xlsx`) | Source Data, Fig. 6g | `IMG_FACTIN_XLSX` |
 
 Public references are downloaded and checksum-verified once by `./fetch_references.sh` into `REF_DIR` (default `references/`); all sections then run offline:
 

@@ -40,7 +40,7 @@ BATCHES <- c("batch1" = "Batch 1", "batch2" = "Batch 2")
 # Group labels in the F-actin rows of curve_raw_relative_density.csv, mapped to the workbook's.
 BATCH1_GROUPS <- c("Hatched" = "Normal_Hatched", "Uncap" = "UnCap")
 
-# Fig 6h target size: 4.62 cm (w) x 3.25 cm (h).
+# Fig 6g target size: 4.62 cm (w) x 3.25 cm (h).
 FIG_W  <- 4.62 / 2.54
 FIG_H  <- 3.25 / 2.54
 Y_LIM  <- c(0.8, 1.6)
@@ -294,7 +294,7 @@ main <- function() {
   curve_df <- summarise_curves(df)
 
   readr::write_csv(curve_table(curve_df), file.path(TAB_DIR, "factin_angular_curves.csv"))
-  save_pub_panel(make_figure(curve_df), FIG_DIR, "fig6h_factin_angular_curves", width_in = FIG_W, height_in = FIG_H)
+  save_pub_panel(make_figure(curve_df), FIG_DIR, "fig6g_factin_angular_curves", width_in = FIG_W, height_in = FIG_H)
 
   message("04_imaging F-actin angular curves completed successfully (", nrow(df), " curves).")
 }
