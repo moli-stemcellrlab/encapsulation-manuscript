@@ -3,9 +3,9 @@
 # Emits 9 panel stems (.png, .pdf, editable US Letter .pptx) via style/palette_and_theme.R:
 #   - fig5a_gsea_curated_compact
 #   - fig5b_deg_volcano
-#   - fig5c_hdwgcna_lineage_umap
-#   - fig5d_hdwgcna_turquoise_me_umap
-#   - fig5e_actb_lineage_violin
+#   - fig5c_actb_lineage_violin
+#   - fig5d_hdwgcna_lineage_umap
+#   - fig5e_hdwgcna_turquoise_me_umap
 #   - fig5f_hdwgcna_turquoise_hubs
 #   - fig5g_hdwgcna_turquoise_hub_lfc
 #   - ed8a_hdwgcna_turquoise_go_gsea
@@ -523,12 +523,12 @@ render_deg_group <- function() {
   utils::write.csv(actb_tbl, file.path(OUT_TABLES, "07_actb_lineage_summary.csv"), row.names = FALSE)
 
   p_actb <- build_actb_violin_panel(actb_df, actb_de, actb_stats)
-  save_pub_panel(p_actb, OUT_FIGS, "fig5e_actb_lineage_violin", width_in = ACTB_PANEL_W, height_in = ACTB_PANEL_H, dpi = 600)
+  save_pub_panel(p_actb, OUT_FIGS, "fig5c_actb_lineage_violin", width_in = ACTB_PANEL_W, height_in = ACTB_PANEL_H, dpi = 600)
   invisible(TRUE)
 }
 
 # ============================================================================
-# 2. hdWGCNA Panels (Fig 5c-d, 5f-g & Extended Data Fig 8a-b)
+# 2. hdWGCNA Panels (Fig 5d-g & Extended Data Fig 8a-b)
 # ============================================================================
 
 HDWGCNA_LINEAGES  <- c("EPI", "PrE", "TE", "Polar TE")
@@ -899,12 +899,12 @@ render_hdwgcna_group <- function() {
   utils::write.csv(hub_dot, file.path(OUT_TABLES, paste0("07_hdwgcna_", HDWGCNA_HUB_MODULE, "_hubs_by_lineage.csv")),
                    row.names = FALSE)
 
-  save_pub_panel(build_hdwgcna_lineage_umap(cells), OUT_FIGS, "fig5c_hdwgcna_lineage_umap",
+  save_pub_panel(build_hdwgcna_lineage_umap(cells), OUT_FIGS, "fig5d_hdwgcna_lineage_umap",
                  width_in = HDWGCNA_LEFT_W, height_in = HDWGCNA_LIN_H)
   save_pub_panel(
     build_hdwgcna_me_umap(cells, me, HDWGCNA_HUB_MODULE, mod_cols[[HDWGCNA_HUB_MODULE]],
                           barheight = grid::unit(0.50, "in")),
-    OUT_FIGS, paste0("fig5d_hdwgcna_", HDWGCNA_HUB_MODULE, "_me_umap"),
+    OUT_FIGS, paste0("fig5e_hdwgcna_", HDWGCNA_HUB_MODULE, "_me_umap"),
     width_in = HDWGCNA_TURQ_W, height_in = HDWGCNA_TURQ_H
   )
   save_pub_panel(
