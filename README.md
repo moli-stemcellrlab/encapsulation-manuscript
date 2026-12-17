@@ -2,7 +2,7 @@
 
 Reproducible analysis repository for regenerating the scRNA-seq and imaging tables, processed objects, and publication figures for blastoid encapsulation manuscript.
 
-Archived on Zenodo: [10.5281/zenodo.25275064](https://doi.org/10.5281/zenodo.25275064) (v1.0.0).
+Archived on Zenodo: [10.5281/zenodo.25275063](https://doi.org/10.5281/zenodo.25275063) (all versions; resolves to the latest).
 
 ## Pipeline and figures
 
