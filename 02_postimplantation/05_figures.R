@@ -6,7 +6,7 @@
 #   - ed6b_postimp_hatched_marker_dotplot
 #   - ed6c_postimp_hatched_canonical_feature_umap
 #   - ed6d_postimp_hatched_refmap_umap
-#   - ed6e_postimp_uncapsuled_refmap_umap
+#   - ed6e_postimp_uncap_refmap_umap
 
 source(local({
   args <- commandArgs(trailingOnly = FALSE)
@@ -318,9 +318,9 @@ main <- function() {
   uncap_pdata_path <- file.path(OUT_ROOT, "02_postimplantation", "uncapsuled", "objects", "03_postimp_plot_data.rds")
   if (!file.exists(uncap_pdata_path)) {
     stop(
-      "Missing Uncapsuled reference-mapping plot data required for ed6e_postimp_uncapsuled_refmap_umap: ",
+      "Missing Uncap reference-mapping plot data required for ed6e_postimp_uncap_refmap_umap: ",
       uncap_pdata_path,
-      ". Run 02_postimplantation scripts 01-03 for Uncapsuled into ", OUT_ROOT, " first."
+      ". Run 02_postimplantation scripts 01-03 for Uncap into ", OUT_ROOT, " first."
     )
   }
 
@@ -345,9 +345,9 @@ main <- function() {
   uncap_pdata <- readRDS(uncap_pdata_path)
   uncap_df <- dplyr::mutate(uncap_pdata$cluster_query_df, lineage = lineage_confident)
 
-  # Same size as ed6e_preimp_uncapsuled_refmap_umap, so both maps share one scale.
+  # Same size as ed6e_preimp_uncap_refmap_umap, so both maps share one scale.
   p_u <- build_refmap_umap(uncap_pdata$ref_df, uncap_df, uncap_pdata$ordered_lineages)
-  save_pub_panel(p_u, OUT_FIGS, "ed6e_postimp_uncapsuled_refmap_umap", width_in = cm_to_in(6.22), height_in = cm_to_in(5.97))
+  save_pub_panel(p_u, OUT_FIGS, "ed6e_postimp_uncap_refmap_umap", width_in = cm_to_in(6.22), height_in = cm_to_in(5.97))
 
   message("05_figures completed successfully (6 panels written).")
 }

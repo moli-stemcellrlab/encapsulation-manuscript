@@ -28,7 +28,7 @@ suppressPackageStartupMessages({
 })
 
 # ============================================================================
-# 1. Figure 5: Hatched vs Uncapsuled DEGs, Curated Enrichment & ACTB
+# 1. Figure 5: Hatched vs Uncap DEGs, Curated Enrichment & ACTB
 # ============================================================================
 
 build_volcano_panel <- function(edger_all_csv) {
@@ -112,7 +112,7 @@ build_volcano_panel <- function(edger_all_csv) {
     ggplot2::scale_x_continuous(limits = c(-3.08, 3.08), breaks = -3:3) +
     ggplot2::scale_y_continuous(limits = c(0, y_max * 1.12), expand = ggplot2::expansion(mult = c(0.02, 0.02))) +
     ggplot2::labs(
-      title = "Hatched vs Uncapsuled",
+      title = "Hatched vs Uncap",
       x = "log\u2082FC",
       y = "\u2212log\u2081\u2080(FDR)"
     ) +
@@ -285,7 +285,7 @@ GSEA_COMPACT_H <- 6.95 / 2.54
 ACTB_PANEL_W <- 5.5 / 2.54
 ACTB_PANEL_H <- 3.5 / 2.54
 ACTB_GROUPS  <- c("EPI", "PrE", "Polar TE", "TE", "All cells")
-ACTB_CONDS   <- c("Uncapsuled", "Hatched")
+ACTB_CONDS   <- c("Uncap", "Hatched")
 
 fdr_to_stars <- function(p) {
   if (is.na(p) || p >= 0.05) return("ns")
@@ -311,7 +311,7 @@ load_actb_expression <- function(h5_path, gene = "ACTB") {
     stringsAsFactors = FALSE
   )
   df <- df[!is.na(df$sample) & df$cell_type %in% c("EPI", "PrE", "Polar TE", "TE"), , drop = FALSE]
-  df$condition <- factor(ifelse(df$sample == "capsuled", "Hatched", "Uncapsuled"), levels = ACTB_CONDS)
+  df$condition <- factor(ifelse(df$sample == "capsuled", "Hatched", "Uncap"), levels = ACTB_CONDS)
   df_all <- rbind(df, transform(df, cell_type = "All cells"))
   df_all$group <- factor(df_all$cell_type, levels = ACTB_GROUPS)
   df_all
@@ -360,7 +360,7 @@ build_split_violin_polys <- function(df, half_width = 0.39, n_grid = 256L) {
       d <- stats::density(vals, from = min(vals), to = max(vals), n = n_grid, adjust = 1.0)
       y_seq <- d$x
       w_seq <- d$y / max(d$y) * half_width
-      side <- if (cond == "Uncapsuled") -1 else 1
+      side <- if (cond == "Uncap") -1 else 1
       polys[[paste(grp, cond, sep = "_")]] <- data.frame(
         group = grp,
         condition = cond,
@@ -390,7 +390,7 @@ summarize_actb_expression <- function(df) {
     ) %>%
     dplyr::mutate(
       x_center = as.numeric(group),
-      x_pos = x_center + ifelse(condition == "Uncapsuled", -0.065, 0.065)
+      x_pos = x_center + ifelse(condition == "Uncap", -0.065, 0.065)
     )
 }
 
@@ -508,7 +508,7 @@ render_deg_group <- function() {
   curated <- curated_gsea_table(kegg_gsea_csv, go_gsea_csv)
   utils::write.csv(curated, file.path(OUT_TABLES, "07_gsea_curated_sets_ALL.csv"), row.names = FALSE)
   stopifnot(!anyNA(curated$p.adjust), all(curated$p.adjust < 0.05))
-  save_pub_panel(build_compact_gsea_panel(curated, "Hatched vs Uncapsuled GSEA"), OUT_FIGS,
+  save_pub_panel(build_compact_gsea_panel(curated, "Hatched vs Uncap GSEA"), OUT_FIGS,
                  "fig5a_gsea_curated_compact", width_in = GSEA_COMPACT_W, height_in = GSEA_COMPACT_H, dpi = 450)
 
   message("Rendering ACTB split-violin panel (3.5 cm x 5.5 cm)...")
@@ -777,7 +777,7 @@ go_term_label <- function(x) {
   x
 }
 
-# Hatched vs Uncapsuled log2FC of the actomyosin hub genes per lineage and across all cells.
+# Hatched vs Uncap log2FC of the actomyosin hub genes per lineage and across all cells.
 # Framed tiles with stars have FDR < 0.05; the others are faded.
 build_hdwgcna_hub_lfc_heatmap <- function(hubs, md, col) {
   h <- hubs[hubs$module == md & hubs$gene %in% HDWGCNA_ACTOMYOSIN_HUBS, , drop = FALSE]
@@ -812,7 +812,7 @@ build_hdwgcna_hub_lfc_heatmap <- function(hubs, md, col) {
                        size = txt, family = FIG_FONT) +
     ggplot2::geom_text(ggplot2::aes(x = x, y = y - 0.24, label = stars, colour = txt_col),
                        size = txt, family = FIG_FONT) +
-    ggplot2::annotate("text", x = (0.53 + max(xpos) + 0.47) / 2, y = top_y + 0.80, label = "Hatched vs Uncapsuled",
+    ggplot2::annotate("text", x = (0.53 + max(xpos) + 0.47) / 2, y = top_y + 0.80, label = "Hatched vs Uncap",
                       size = PT_TITLE / ggplot2::.pt, family = FIG_FONT, colour = "black") +
     ggplot2::geom_rect(data = bars, ggplot2::aes(xmin = x - 0.47, xmax = x + 0.47, ymin = top_y + 0.04, ymax = top_y + 0.16),
                        fill = PALETTE_LINEAGE[bars$group]) +

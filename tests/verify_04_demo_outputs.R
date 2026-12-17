@@ -27,7 +27,7 @@ req_files <- c(
 for (f in req_files) stopifnot(file.exists(f), file.info(f)$size > 0)
 
 perm <- utils::read.csv(file.path(tab_dir, "permanova_summary.csv"), stringsAsFactors = FALSE)
-stopifnot(nrow(perm) == 4L, all(perm$n_hatched == 8L), all(perm$n_uncapsuled == 8L))
+stopifnot(nrow(perm) == 4L, all(perm$n_hatched == 8L), all(perm$n_uncap == 8L))
 sig_m <- perm$p_holm[perm$marker %in% c("F-actin", "E-cadherin", "YAP1")]
 ctrl_m <- perm$p_holm[!(perm$marker %in% c("F-actin", "E-cadherin", "YAP1"))]
 stopifnot(length(sig_m) == 3L, all(sig_m < 0.05), length(ctrl_m) == 1L, ctrl_m > 0.05)
@@ -48,13 +48,13 @@ fa <- utils::read.csv(file.path(tab_dir, "factin_angular_curves.csv"), stringsAs
 n_of <- function(g, col) unique(fa[[col]][fa$group == g])
 stopifnot(
   nrow(fa) == 3L * 24L,
-  setequal(fa$group, c("Hatched", "Uncapsuled", "Big capsule")),
+  setequal(fa$group, c("Hatched", "Uncap", "Big capsule")),
   n_of("Hatched", "n_blastoids") == 16L, n_of("Hatched", "n_batch1") == 8L, n_of("Hatched", "n_batch2") == 8L,
-  n_of("Uncapsuled", "n_blastoids") == 16L,
+  n_of("Uncap", "n_blastoids") == 16L,
   n_of("Big capsule", "n_blastoids") == 8L, n_of("Big capsule", "n_batch1") == 0L,
   all(fa$n_blastoids == fa$n_batch1 + fa$n_batch2),
   all(fa$sem > 0)
 )
 peak <- function(g) fa$mean_relative_density[fa$group == g & fa$angle_deg == 0]
-stopifnot(peak("Hatched") > peak("Uncapsuled"))
+stopifnot(peak("Hatched") > peak("Uncap"))
 message("04_imaging synthetic demo verified (8 tables + 12 figures)")

@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Pooled Hatched + Uncapsuled hdWGCNA co-expression network, hub-gene TOM edges,
+# Pooled Hatched + Uncap hdWGCNA co-expression network, hub-gene TOM edges,
 # and GO GSEA on module connectivity (kME). Figures are drawn by 07_comparative_figures.R.
 
 source(local({

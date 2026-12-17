@@ -7,7 +7,7 @@
 #   - ed5d_preimp_hatched_canonical_feature_umap
 #   - ed5e_preimp_integration_by_dataset
 #   - ed5f_preimp_integration_by_celltype
-#   - ed6e_preimp_uncapsuled_refmap_umap
+#   - ed6e_preimp_uncap_refmap_umap
 
 source(local({
   args <- commandArgs(trailingOnly = FALSE)
@@ -368,7 +368,7 @@ main <- function() {
 
   proj_uncap <- readRDS(file.path(OUT_OBJECTS, "03_zhao_projection_uncap.rds"))
   p_uncap <- build_refmap_umap(proj_uncap)
-  save_pub_panel(p_uncap, OUT_FIGS, "ed6e_preimp_uncapsuled_refmap_umap", width_in = cm_to_in(6.22), height_in = cm_to_in(5.97))
+  save_pub_panel(p_uncap, OUT_FIGS, "ed6e_preimp_uncap_refmap_umap", width_in = cm_to_in(6.22), height_in = cm_to_in(5.97))
   rm(proj_uncap)
 
   message("Loading 4-dataset MNN integration object...")

@@ -40,8 +40,8 @@ CELL_TYPE_ORDER <- c(
 # Hand-tuned label offsets (UMAP units) for the by-dataset panel.
 DATASET_LABEL_NUDGE <- list(
   "Preimplantation Hatched"     = c(-2.2,  2.8),
-  "Preimplantation Uncapsuled"  = c( 1.6,  3.2),
-  "Postimplantation Uncapsuled" = c( 3.2,  0.6),
+  "Preimplantation Uncap"       = c( 1.6,  3.2),
+  "Postimplantation Uncap"      = c( 3.2,  0.6),
   "Postimplantation Hatched"    = c(-0.8, -1.2)
 )
 

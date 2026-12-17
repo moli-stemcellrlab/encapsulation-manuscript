@@ -193,7 +193,7 @@ def normalize_hvg_fastmnn(adata_in: ad.AnnData, batch_key: str, logger: logging.
 
 def annotate_pre_integration(raw_adatas: dict[str, ad.AnnData], logger: logging.Logger) -> None:
     """Assign manual_celltype on each dataset prior to integration."""
-    # 01_preprocessing.py labels for Hatched/Uncapsuled, published labels for E-MTAB-3929, marker-scored clusters for GSE177689.
+    # 01_preprocessing.py labels for Hatched/Uncap, published labels for E-MTAB-3929, marker-scored clusters for GSE177689.
     score_cols = list(MARKERS_INTEGRATED.keys())
     records: list[dict[str, object]] = []
 
@@ -337,7 +337,7 @@ def main() -> None:
         adata_mnn.write_h5ad(out_path, compression="gzip")
         logger.info("Saved %s (%d cells x %d HVGs)", out_path.name, adata_mnn.n_obs, adata_mnn.n_vars)
 
-        # Build 2-sample Hatched + Uncapsuled objects: unbatched counts (05_de_and_enrichment.R,
+        # Build 2-sample Hatched + Uncap objects: unbatched counts (05_de_and_enrichment.R,
         # 06_hdwgcna.R, 07_comparative_figures.R) and fastMNN embedding (06_hdwgcna.R).
         common_cu = sorted(
             set(raw_adatas["capsuled"].var_names) & set(raw_adatas["uncapsuled"].var_names)

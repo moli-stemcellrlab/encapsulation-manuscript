@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Preimplantation Hatched vs Uncapsuled pseudobulk edgeR DEGs
+# Preimplantation Hatched vs Uncap pseudobulk edgeR DEGs
 # and ranked GSEA (KEGG, GO).
 
 source(local({

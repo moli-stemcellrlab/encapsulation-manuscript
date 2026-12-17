@@ -72,7 +72,7 @@ assert_no_cli_args <- function(script_name, args = commandArgs(trailingOnly = TR
 }
 
 # Map sample name to Cell Ranger folder (Treatment/Control) and output/log paths.
-# Hatched writes to output/02_postimplantation/; Uncapsuled writes under uncapsuled/.
+# Hatched writes to output/02_postimplantation/; Uncap writes under uncapsuled/.
 configure_post_sample <- function(sample, envir = .GlobalEnv) {
   sample <- tolower(trimws(as.character(sample)))
   if (length(sample) != 1L || !sample %in% c("hatched", "uncapsuled")) {
@@ -80,7 +80,7 @@ configure_post_sample <- function(sample, envir = .GlobalEnv) {
   }
   envir$POST_SAMPLE       <- sample
   envir$POST_SAMPLE_RAW   <- if (sample == "hatched") "Treatment" else "Control"
-  envir$POST_SAMPLE_LABEL <- if (sample == "hatched") "Hatched" else "Uncapsuled"
+  envir$POST_SAMPLE_LABEL <- if (sample == "hatched") "Hatched" else "Uncap"
   envir$POST_OUT_BASE     <- if (sample == "hatched") {
     file.path(OUT_ROOT, "02_postimplantation")
   } else {

@@ -50,11 +50,11 @@ case "$STEP" in
     run_post_r hatched 02_cluster.R
     run_post_r hatched 03_reference_mapping.R
     run_ms_r 04_manual_annotation.R
-    echo "=== 02_postimplantation Uncapsuled scripts 01-03 ==="
+    echo "=== 02_postimplantation Uncap scripts 01-03 ==="
     run_post_r uncapsuled 01_import_qc.R
     run_post_r uncapsuled 02_cluster.R
     run_post_r uncapsuled 03_reference_mapping.R
-    echo "=== 02_postimplantation 05_figures.R (Hatched + Uncapsuled panels) ==="
+    echo "=== 02_postimplantation 05_figures.R (Hatched + Uncap panels) ==="
     run_ms_r 05_figures.R
     ;;
   01)

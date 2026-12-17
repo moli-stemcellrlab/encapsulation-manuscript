@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 04_imaging: Whole-curve comparison (Hatched vs Uncapsuled) using Euclidean PERMANOVA (vegan::adonis2).
+# 04_imaging: Whole-curve comparison (Hatched vs Uncap) using Euclidean PERMANOVA (vegan::adonis2).
 # Reads IMG_CURVE_CSV from environment and writes outputs under OUT_ROOT/04_imaging/.
 
 SCRIPT_DIR <- local({
@@ -36,7 +36,7 @@ MARKERS <- c(
   "YAP1"      = "YAP1",
   "b-catenin" = "\u03b2-catenin"
 )
-GROUPS <- c("Hatched" = "Hatched", "Uncap" = "Uncapsuled")
+GROUPS <- c("Hatched" = "Hatched", "Uncap" = "Uncap")
 
 FIG_W <- 1.80
 FIG_H <- 4.90
@@ -60,7 +60,7 @@ test_marker <- function(dat) {
 
   tibble::tibble(
     n_hatched        = sum(group == "Hatched"),
-    n_uncapsuled     = sum(group == "Uncap"),
+    n_uncap          = sum(group == "Uncap"),
     n_permutations   = N_PERM,
     df_group         = perm$Df[1],
     df_residual      = perm$Df[2],
@@ -71,7 +71,7 @@ test_marker <- function(dat) {
     R2               = perm$R2[1],
     p_value          = perm[["Pr(>F)"]][1],
     disp_hatched     = spread[["Hatched"]],
-    disp_uncapsuled  = spread[["Uncap"]],
+    disp_uncap       = spread[["Uncap"]],
     disp_ss_group    = disp[["Sum Sq"]][1],
     disp_ss_residual = disp[["Sum Sq"]][2],
     disp_ms_group    = disp[["Mean Sq"]][1],
@@ -168,7 +168,7 @@ supp_table_sheets <- function(summary_tbl) {
     PERMANOVA = data.frame(
       "Marker"          = as.character(marker),
       "n Hatched"       = as.character(n_hatched),
-      "n Uncapsuled"    = as.character(n_uncapsuled),
+      "n Uncap"         = as.character(n_uncap),
       "df group"        = as.character(df_group),
       "df residual"     = as.character(df_residual),
       "SS group"        = f3(ss_group),
@@ -183,7 +183,7 @@ supp_table_sheets <- function(summary_tbl) {
     Dispersion = data.frame(
       "Marker"       = as.character(marker),
       "n Hatched"    = as.character(n_hatched),
-      "n Uncapsuled" = as.character(n_uncapsuled),
+      "n Uncap"      = as.character(n_uncap),
       "df group"     = as.character(df_group),
       "df residual"  = as.character(df_residual),
       "SS group"     = f4(disp_ss_group),
@@ -191,7 +191,7 @@ supp_table_sheets <- function(summary_tbl) {
       "MS group"     = f4(disp_ms_group),
       "MS residual"  = f4(disp_ms_residual),
       "Mean distance, Hatched"    = f3(disp_hatched),
-      "Mean distance, Uncapsuled" = f3(disp_uncapsuled),
+      "Mean distance, Uncap"      = f3(disp_uncap),
       "F"            = f3(disp_F),
       "P"            = f4(disp_p),
       check.names = FALSE
@@ -203,7 +203,7 @@ COLUMN_EXPLANATIONS <- c(
   "Test"            = "PERMANOVA or Dispersion",
   "Marker"          = "Stained marker",
   "n Hatched"       = "Number of Hatched blastoids",
-  "n Uncapsuled"    = "Number of Uncapsuled blastoids",
+  "n Uncap"         = "Number of Uncap blastoids",
   "df group"        = "Degrees of freedom of the group",
   "df residual"     = "Residual degrees of freedom",
   "SS group"        = "Sum of squares explained by group",
@@ -212,7 +212,7 @@ COLUMN_EXPLANATIONS <- c(
   "MS group"        = "Mean square of the group",
   "MS residual"     = "Residual mean square",
   "Mean distance, Hatched"    = "Mean distance of Hatched blastoids to their group's spatial median",
-  "Mean distance, Uncapsuled" = "Mean distance of Uncapsuled blastoids to their group's spatial median",
+  "Mean distance, Uncap"      = "Mean distance of Uncap blastoids to their group's spatial median",
   "Pseudo-F"        = "Pseudo-F statistic",
   "F"               = "F statistic",
   "Statistic"       = "Pseudo-F (PERMANOVA) or F (Dispersion)",
@@ -236,9 +236,9 @@ write_supp_table_csv <- function(sheets, path) {
   })
   stats_tbl <- dplyr::bind_rows(sheets, .id = "Test")
   stats_tbl <- stats_tbl[c(
-    "Test", "Marker", "n Hatched", "n Uncapsuled", "df group", "df residual",
+    "Test", "Marker", "n Hatched", "n Uncap", "df group", "df residual",
     "SS group", "SS residual", "SS total", "MS group", "MS residual",
-    "Mean distance, Hatched", "Mean distance, Uncapsuled",
+    "Mean distance, Hatched", "Mean distance, Uncap",
     "Statistic", "R2", "P", "Holm-adjusted P"
   )]
   lines  <- legend_lines(names(stats_tbl))

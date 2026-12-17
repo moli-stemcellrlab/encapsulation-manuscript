@@ -123,8 +123,8 @@ INTEGRATION_LINEAGE_ORDER <- names(PALETTE_INTEGRATION_LINEAGE)
 PALETTE_ACROSS_QUERY <- c(
   "Preimplantation Hatched"     = "#1F77B4",
   "Postimplantation Hatched"    = "#D55E00",
-  "Preimplantation Uncapsuled"  = "#1BAF7A",
-  "Postimplantation Uncapsuled" = "#EDA100"
+  "Preimplantation Uncap"       = "#1BAF7A",
+  "Postimplantation Uncap"      = "#EDA100"
 )
 
 # Imaging PERMANOVA condition palette
@@ -146,10 +146,10 @@ PALETTE_STRAIN <- c(
   "Human embryos" = "#D5A657"
 )
 
-# Preimplantation Hatched vs Uncapsuled condition palette
+# Preimplantation Hatched vs Uncap condition palette
 PALETTE_CONDITION <- c(
   "Hatched"    = "#1F77B4",
-  "Uncapsuled" = "#1BAF7A"
+  "Uncap"      = "#1BAF7A"
 )
 
 standardize_lineage <- function(x) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# 04_imaging: F-actin angular fluorescence distribution curves of Hatched, Uncapsuled and Big capsule
+# 04_imaging: F-actin angular fluorescence distribution curves of Hatched, Uncap and Big capsule
 # blastoids from two imaging batches pooled (mean +/- SEM per angle), without a statistical test.
-# Batch 1 is the F-actin curves of IMG_CURVE_CSV (Hatched and Uncapsuled); batch 2 is IMG_FACTIN_XLSX
+# Batch 1 is the F-actin curves of IMG_CURVE_CSV (Hatched and Uncap); batch 2 is IMG_FACTIN_XLSX
 # (all three groups). Writes outputs under OUT_ROOT/04_imaging/.
 
 SCRIPT_DIR <- local({
@@ -33,7 +33,7 @@ ANGLE_COLS <- as.character(ANGLES)
 # Display labels in plotting and table order, keyed by raw group name in Factin_angular_raw.xlsx.
 GROUPS <- c(
   "Normal_Hatched" = "Hatched",
-  "UnCap"          = "Uncapsuled",
+  "UnCap"          = "Uncap",
   "Big_capsule"    = "Big capsule"
 )
 BATCHES <- c("batch1" = "Batch 1", "batch2" = "Batch 2")
@@ -56,7 +56,7 @@ normalize_col_name <- function(nm) {
   nm_trim
 }
 
-# Read the F-actin Hatched and Uncapsuled curves of curve_raw_relative_density.csv (batch 1).
+# Read the F-actin Hatched and Uncap curves of curve_raw_relative_density.csv (batch 1).
 read_batch1_curves <- function(csv_path) {
   raw_df <- readr::read_csv(csv_path, show_col_types = FALSE)
   missing_cols <- setdiff(c("curve", "group", ANGLE_COLS), names(raw_df))

@@ -9,12 +9,12 @@ Archived on Zenodo: [10.5281/zenodo.25275064](https://doi.org/10.5281/zenodo.252
 | Section | Manuscript panels | Description | Figure script |
 |---|---|---|---|
 | `01_preimplantation` | Fig. 3d–e, Extended Data Figs. 5c–f and 6e (pre) | Preimplantation annotation, Zhao 2025 reference mapping, canonical markers, and 4-dataset fastMNN integration | `01_preimplantation/04_figures.R` |
-| `01_preimplantation` | Fig. 5a–g, Extended Data Fig. 8a–b | Hatched vs. Uncapsuled DE, curated GSEA, *ACTB* lineage expression, and hdWGCNA | `01_preimplantation/07_comparative_figures.R` |
+| `01_preimplantation` | Fig. 5a–g, Extended Data Fig. 8a–b | Hatched vs. unencapsulated DE, curated GSEA, *ACTB* lineage expression, and hdWGCNA | `01_preimplantation/07_comparative_figures.R` |
 | `02_postimplantation` | Fig. 3k–l, Extended Data Figs. 6b–d and 6e (post) | Postimplantation annotation (with manual EVT subcluster), Zhao 2025 reference mapping, and lineage markers | `02_postimplantation/05_figures.R` |
 | `03_across_implantation` | Fig. 3m–n, Extended Data Fig. 6f–g | Across-implantation integrated Monocle3 trajectories (Hatched and all-4-samples) | `03_across_implantation/02_figures.R` |
-| `04_imaging` | Fig. 6d, Supplementary Table | Polar-angle density PERMANOVA across four markers (Hatched vs. Uncapsuled) | `04_imaging/01_permanova.R` |
+| `04_imaging` | Fig. 6d, Supplementary Table | Polar-angle density PERMANOVA across four markers (Hatched vs. unencapsulated) | `04_imaging/01_permanova.R` |
 | `04_imaging` | Fig. 4c, Extended Data Fig. 7a | Blastoid vs. human embryo strain trajectory permutation tests (hatching- and expansion-aligned) | `04_imaging/02_strain_permutation.R` |
-| `04_imaging` | Fig. 6h | F-actin polar-angle density curves, two imaging batches pooled (Hatched, Uncapsuled, Big capsule), no statistical test | `04_imaging/03_factin_angular_curves.R` |
+| `04_imaging` | Fig. 6h | F-actin polar-angle density curves, two imaging batches pooled (Hatched, unencapsulated, Big capsule), no statistical test | `04_imaging/03_factin_angular_curves.R` |
 
 All figures export to `output/<section>/figs/` (named by figure and panel, e.g. `fig3d_*`, `ed5c_*`) as `.png`, `.pdf`, and editable `.pptx` via `style/palette_and_theme.R`.
 
@@ -36,7 +36,7 @@ A full run takes ~50 min total (peak ~22 GB RAM); one-time environment setup tak
 | Postimplantation scRNA-seq (Cell Ranger) | GEO [GSE359228](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359228) | `POST_INPUT_DIR` |
 | Organoid polar-angle density curves (`curve_raw_relative_density.csv`) | Source Data, Fig. 6d, 6h | `IMG_CURVE_CSV` |
 | Blastoid and human embryo strain workbook (`hatching20261109.xlsx`) | Source Data, Fig. 4c and Extended Data Fig. 7a | `IMG_STRAIN_XLSX` |
-| F-actin polar-angle curves, Hatched, Uncapsuled and Big capsule (`Factin_angular_raw.xlsx`) | Source Data, Fig. 6h | `IMG_FACTIN_XLSX` |
+| F-actin polar-angle curves, Hatched, unencapsulated and Big capsule (`Factin_angular_raw.xlsx`) | Source Data, Fig. 6h | `IMG_FACTIN_XLSX` |
 
 Public references are downloaded and checksum-verified once by `./fetch_references.sh` into `REF_DIR` (default `references/`); all sections then run offline:
 
@@ -52,9 +52,9 @@ Unpack `GSE359228_RAW.tar` and copy (do not symlink if using containers) each li
 | Library | Prefix | Filtered directory | Raw directory |
 |---|---|---|---|
 | Preimplantation Hatched | `pre_hatched` | `$PRE_INPUT_DIR/capsuled/output/filter_matrix/` | `$PRE_INPUT_DIR/capsuled/output/raw_matrix/` |
-| Preimplantation Uncapsuled | `pre_uncap` | `$PRE_INPUT_DIR/uncapsuled/output/filter_matrix/` | `$PRE_INPUT_DIR/uncapsuled/output/raw_matrix/` |
+| Preimplantation unencapsulated | `pre_uncap` | `$PRE_INPUT_DIR/uncapsuled/output/filter_matrix/` | `$PRE_INPUT_DIR/uncapsuled/output/raw_matrix/` |
 | Postimplantation Hatched | `post_hatched` | `$POST_INPUT_DIR/Treatment/sample_filtered_feature_bc_matrix/` | `$POST_INPUT_DIR/Treatment/sample_raw_feature_bc_matrix/` |
-| Postimplantation Uncapsuled | `post_uncap` | `$POST_INPUT_DIR/Control/sample_filtered_feature_bc_matrix/` | `$POST_INPUT_DIR/Control/sample_raw_feature_bc_matrix/` |
+| Postimplantation unencapsulated | `post_uncap` | `$POST_INPUT_DIR/Control/sample_filtered_feature_bc_matrix/` | `$POST_INPUT_DIR/Control/sample_raw_feature_bc_matrix/` |
 
 ## Setup
 

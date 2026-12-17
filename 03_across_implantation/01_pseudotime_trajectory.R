@@ -265,9 +265,9 @@ main <- function() {
     )
   )
   if (variant == "both") {
-    sce_pre[["Preimplantation Uncapsuled"]] <- read_pre_h5ad_counts_sce(
+    sce_pre[["Preimplantation Uncap"]] <- read_pre_h5ad_counts_sce(
       file.path(PRE_OBJECTS, "01_adata_uncap_annotated.h5ad"),
-      "Preimplantation Uncapsuled"
+      "Preimplantation Uncap"
     )
   }
 
@@ -288,10 +288,10 @@ main <- function() {
     )
   )
   if (variant == "both") {
-    post_batches[["Postimplantation Uncapsuled"]] <- load_post_sce(
+    post_batches[["Postimplantation Uncap"]] <- load_post_sce(
       file.path(POST_UNCAP_OBJECTS, "03_reference_mapping.rds"),
       expected_orig_ident = "Control",
-      sample_label = "Postimplantation Uncapsuled"
+      sample_label = "Postimplantation Uncap"
     )
   }
 

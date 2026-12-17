@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Reference projection of Preimplantation Hatched (Capsuled) and Uncapsuled onto
+# Reference projection of Preimplantation Hatched (Capsuled) and Uncap onto
 # Zhao et al. (2025), and compute Hatched lineage markers for the dotplot (Extended Data Fig 5c).
 
 source(local({
@@ -62,7 +62,7 @@ verify_zhao_projection_tool <- function(tool_dir) {
 # Projected samples: output suffix -> 01_preprocessing.py object, sample key and display name.
 PROJECTED_SAMPLES <- list(
   cap   = list(h5ad = "01_adata_cap_annotated.h5ad",   sample = "capsuled",   display = "Hatched"),
-  uncap = list(h5ad = "01_adata_uncap_annotated.h5ad", sample = "uncapsuled", display = "Uncapsuled")
+  uncap = list(h5ad = "01_adata_uncap_annotated.h5ad", sample = "uncapsuled", display = "Uncap")
 )
 
 recode_zhao_lineage <- function(pred_eml) {
