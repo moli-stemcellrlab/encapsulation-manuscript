@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Comparative & hdWGCNA Publication Figures for 01_preimplantation (Fig 5a-g, Extended Data Fig 8a-b).
-# Emits 9 panel stems (.png, .pdf, editable US Letter .pptx) via style/palette_and_theme.R:
+# Comparative & hdWGCNA Publication Figures for 01_preimplantation (Fig 5a-g, Extended Data Fig 8a-c).
+# Emits 10 panel stems (.png, .pdf, editable US Letter .pptx) via style/palette_and_theme.R:
 #   - fig5a_gsea_curated_compact
 #   - fig5b_deg_volcano
 #   - fig5c_actb_lineage_violin
@@ -8,8 +8,9 @@
 #   - fig5e_hdwgcna_turquoise_me_umap
 #   - fig5f_hdwgcna_turquoise_hubs
 #   - fig5g_hdwgcna_turquoise_hub_lfc
-#   - ed8a_hdwgcna_turquoise_go_gsea
-#   - ed8b_hdwgcna_modules
+#   - ed8a_hdwgcna_module_me_umaps
+#   - ed8b_hdwgcna_turquoise_go_gsea
+#   - ed8c_hdwgcna_hub_networks
 #
 # Usage: Rscript --vanilla 07_comparative_figures.R
 
@@ -528,7 +529,7 @@ render_deg_group <- function() {
 }
 
 # ============================================================================
-# 2. hdWGCNA Panels (Fig 5d-g & Extended Data Fig 8a-b)
+# 2. hdWGCNA Panels (Fig 5d-g & Extended Data Fig 8a-c)
 # ============================================================================
 
 HDWGCNA_LINEAGES  <- c("EPI", "PrE", "TE", "Polar TE")
@@ -538,15 +539,14 @@ HDWGCNA_NET_EDGES  <- 100L
 HDWGCNA_HUB_MODULE <- "turquoise"
 HDWGCNA_ACTOMYOSIN_HUBS <- c("TIAM1", "PATJ", "TRIO", "ASAP1", "PTK2", "DOCK1")
 
-# Panel dimensions (in) for hdWGCNA lineage & turquoise ME UMAPs, combined ED 8b (2 x 4 ME UMAPs
-# over 2 x 4 hub networks), and turquoise hub-gene expression / log2FC panels.
+# Panel dimensions (in) for hdWGCNA lineage & turquoise ME UMAPs, the 2 x 4 ME UMAP and hub-network
+# grids (Extended Data Fig 8a, 8c), and turquoise hub-gene expression / log2FC panels.
 HDWGCNA_LEFT_W   <- 2.10
 HDWGCNA_LIN_H    <- 1.85
 HDWGCNA_TURQ_W   <- 1.85
 HDWGCNA_TURQ_H   <- HDWGCNA_LIN_H
 HDWGCNA_GRID_W   <- 7.00
 HDWGCNA_ME_H     <- 2.30
-HDWGCNA_ED8B_GAP <- 0.25
 HDWGCNA_NET_H    <- 3.00
 HDWGCNA_HUB_W    <- 9 / 2.54
 HDWGCNA_HUB_H    <- 6 / 2.54
@@ -699,15 +699,8 @@ build_hdwgcna_network_grid <- function(hubs, edges, mods, mod_cols) {
   patchwork::wrap_plots(plots, ncol = HDWGCNA_GRID_NCOL)
 }
 
-build_hdwgcna_ed8b_panel <- function(cells, me, hubs, edges, mods, mod_cols) {
-  p_me  <- build_hdwgcna_me_umap_grid(cells, me, mods, mod_cols)
-  p_net <- build_hdwgcna_network_grid(hubs, edges, mods, mod_cols)
-  patchwork::wrap_plots(
-    p_me, patchwork::plot_spacer(), p_net,
-    ncol = 1,
-    heights = c(HDWGCNA_ME_H, HDWGCNA_ED8B_GAP, HDWGCNA_NET_H)
-  ) &
-    ggplot2::theme(plot.background = ggplot2::element_rect(fill = "transparent", color = NA))
+transparent_grid <- function(p) {
+  p & ggplot2::theme(plot.background = ggplot2::element_rect(fill = "transparent", color = NA))
 }
 
 hdwgcna_hub_gene_axis <- function(genes) {
@@ -907,11 +900,10 @@ render_hdwgcna_group <- function() {
     OUT_FIGS, paste0("fig5e_hdwgcna_", HDWGCNA_HUB_MODULE, "_me_umap"),
     width_in = HDWGCNA_TURQ_W, height_in = HDWGCNA_TURQ_H
   )
-  save_pub_panel(
-    build_hdwgcna_ed8b_panel(cells, me, hubs, edges, mods, mod_cols),
-    OUT_FIGS, "ed8b_hdwgcna_modules",
-    width_in = HDWGCNA_GRID_W, height_in = HDWGCNA_ME_H + HDWGCNA_ED8B_GAP + HDWGCNA_NET_H
-  )
+  save_pub_panel(transparent_grid(build_hdwgcna_me_umap_grid(cells, me, mods, mod_cols)),
+                 OUT_FIGS, "ed8a_hdwgcna_module_me_umaps", width_in = HDWGCNA_GRID_W, height_in = HDWGCNA_ME_H)
+  save_pub_panel(transparent_grid(build_hdwgcna_network_grid(hubs, edges, mods, mod_cols)),
+                 OUT_FIGS, "ed8c_hdwgcna_hub_networks", width_in = HDWGCNA_GRID_W, height_in = HDWGCNA_NET_H)
   save_pub_panel(build_hdwgcna_hub_panel(hubs, hub_dot, HDWGCNA_HUB_MODULE, mod_cols[[HDWGCNA_HUB_MODULE]]), OUT_FIGS,
                  paste0("fig5f_hdwgcna_", HDWGCNA_HUB_MODULE, "_hubs"),
                  width_in = HDWGCNA_HUB_W, height_in = HDWGCNA_HUB_H)
@@ -919,7 +911,7 @@ render_hdwgcna_group <- function() {
                  paste0("fig5g_hdwgcna_", HDWGCNA_HUB_MODULE, "_hub_lfc"),
                  width_in = HDWGCNA_LFC_W, height_in = HDWGCNA_LFC_H)
   save_pub_panel(build_hdwgcna_module_go_panel(gsea, HDWGCNA_HUB_MODULE), OUT_FIGS,
-                 paste0("ed8a_hdwgcna_", HDWGCNA_HUB_MODULE, "_go_gsea"),
+                 paste0("ed8b_hdwgcna_", HDWGCNA_HUB_MODULE, "_go_gsea"),
                  width_in = GSEA_COMPACT_W, height_in = GSEA_COMPACT_H, dpi = 450)
   invisible(TRUE)
 }

@@ -9,7 +9,7 @@ Archived on Zenodo: [10.5281/zenodo.25275063](https://doi.org/10.5281/zenodo.252
 | Section | Manuscript panels | Description | Figure script |
 |---|---|---|---|
 | `01_preimplantation` | Fig. 3d–e, Extended Data Figs. 5c–f and 6e (pre) | Preimplantation annotation, Zhao 2025 reference mapping, canonical markers, and 4-dataset fastMNN integration | `01_preimplantation/04_figures.R` |
-| `01_preimplantation` | Fig. 5a–g, Extended Data Fig. 8a–b | Hatched vs. unencapsulated DE, curated GSEA, *ACTB* lineage expression, and hdWGCNA | `01_preimplantation/07_comparative_figures.R` |
+| `01_preimplantation` | Fig. 5a–g, Extended Data Fig. 8a–c | Hatched vs. unencapsulated DE, curated GSEA, *ACTB* lineage expression, and hdWGCNA | `01_preimplantation/07_comparative_figures.R` |
 | `02_postimplantation` | Fig. 3k–l, Extended Data Figs. 6b–d and 6e (post) | Postimplantation annotation (with manual EVT subcluster), Zhao 2025 reference mapping, and lineage markers | `02_postimplantation/05_figures.R` |
 | `03_across_implantation` | Fig. 3m–n, Extended Data Fig. 6f–g | Across-implantation integrated Monocle3 trajectories (Hatched and all-4-samples) | `03_across_implantation/02_figures.R` |
 | `04_imaging` | Fig. 6d, Supplementary Table | Polar-angle density PERMANOVA across four markers (Hatched vs. unencapsulated) | `04_imaging/01_permanova.R` |
